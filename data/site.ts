@@ -1,5 +1,6 @@
 export const site = {
   name: "Jeep Aruba by Chance",
+  url: "https://www.jeeparubabychance.com",
   email: "info@jeeparubabychance.com",
   whatsappUrl: "https://wa.me/2976997656",
   whatsappLabel: "+297 699-7656",
