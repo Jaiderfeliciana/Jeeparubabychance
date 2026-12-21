@@ -6,7 +6,6 @@ const contacts = [
   { icon: "chat", label: `WhatsApp ${site.whatsappLabel}`, href: site.whatsappUrl },
   { icon: "phone", label: `Toll free ${site.tollFreeLabel}`, href: site.tollFreeUrl },
   { icon: "mail", label: site.email, href: `mailto:${site.email}` },
-  { icon: "globe", label: "jeeparuba.com", href: "https://jeeparuba.com" },
 ] as const;
 
 const socials = [

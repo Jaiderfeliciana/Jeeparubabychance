@@ -94,13 +94,6 @@ const icons = {
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </>
   ),
-  globe: (
-    <>
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-      <path d="M2 12h20" />
-    </>
-  ),
 } satisfies Record<string, ReactNode>;
 
 type IconProps = { name: keyof typeof icons; size?: number; color?: string; strokeWidth?: number };
