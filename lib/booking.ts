@@ -34,15 +34,22 @@ export function readBooking(form: HTMLFormElement): Booking {
 }
 
 /**
- * Emails the booking to site.email through FormSubmit (https://formsubmit.co).
+ * Emails the booking through Web3Forms (https://web3forms.com) to the inbox its key belongs to.
  * Throws unless the service explicitly confirms it accepted the booking.
  */
 export async function sendBooking({ subject, customerEmail, details }: Booking) {
-  const response = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
+  const { Email: _, ...rows } = details;
+  const response = await fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ ...details, _subject: subject, _replyto: customerEmail, _template: "table" }),
-    signal: AbortSignal.timeout(8_000),
+    body: JSON.stringify({
+      access_key: site.bookingFormKey,
+      subject,
+      from_name: `${site.name} website`,
+      ...rows,
+      email: customerEmail, // also makes "Reply" go to the customer
+    }),
+    signal: AbortSignal.timeout(15_000),
   });
   const result = await response.json();
   if (!response.ok || String(result.success) !== "true") {

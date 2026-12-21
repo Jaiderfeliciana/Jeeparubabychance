@@ -19,8 +19,8 @@ npm run build   # static site in out/
 
 ## Bookings
 
-The form emails bookings to the address in `data/site.ts` through [FormSubmit](https://formsubmit.co) (see `lib/booking.ts`).
-The first booking sent from the live site triggers an activation email to that address; click its link once.
+The form emails bookings through [Web3Forms](https://web3forms.com) (see `lib/booking.ts`).
+They go to the inbox that `bookingFormKey` in `data/site.ts` was created for; to change the inbox, create a new key there.
 If sending fails, customers get WhatsApp and email buttons with their booking filled in.
 
 ## Deploying
