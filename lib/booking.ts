@@ -42,7 +42,7 @@ export async function sendBooking({ subject, customerEmail, details }: Booking) 
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ ...details, _subject: subject, _replyto: customerEmail, _template: "table" }),
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(8_000),
   });
   const result = await response.json();
   if (!response.ok || String(result.success) !== "true") {

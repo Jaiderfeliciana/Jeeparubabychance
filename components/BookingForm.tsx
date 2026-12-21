@@ -89,8 +89,10 @@ export function BookingForm() {
     const booking = readBooking(form);
     setStatus({ step: "sending" });
     try {
-      // Hidden field only bots fill in: pretend it worked, send nothing.
-      if (!new FormData(form).get("website")) await sendBooking(booking);
+      // Hidden field bots fill in. A browser's autofill can fill it too, so never claim success:
+      // the customer gets the WhatsApp and email buttons instead.
+      if (new FormData(form).get("website")) throw new Error("Spam check field was filled in");
+      await sendBooking(booking);
       form.reset();
       setStatus({ step: "sent" });
     } catch (error) {
