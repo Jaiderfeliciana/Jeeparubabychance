@@ -1,10 +1,23 @@
 # Jeep Aruba by Chance
 
-Static website, no build step. GitHub Pages serves it from the repository root.
+Website built with [Next.js](https://nextjs.org) (App Router, TypeScript), exported as static files.
 
-- `index.html` – all page text, styles, prices and the booking form (search for `fleet = [` to edit cars and prices)
-- `assets/` – photos, logos and video
-- `fonts/`, `vendor/` – self-hosted fonts and React, with their licenses
-- `support.js`, `image-slot.js` – page runtime; do not edit
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # static site in out/
+```
 
-Preview locally with `python3 -m http.server`, then open http://localhost:8000.
+## Where to edit
+
+- `data/fleet.ts` – cars, prices and seasons
+- `data/booking.ts`, `data/countries.ts` – booking form options
+- `data/site.ts` – phone, email, address, social links, destinations
+- `components/` – one file per page section
+- `app/globals.css` – all styling
+- `public/assets/` – photos, logos and video
+
+## Deploying
+
+- **GitHub Pages:** in Settings → Pages set Source to "GitHub Actions", then run the workflow once from the Actions tab. After that, every push to the default branch deploys.
+- **Vercel:** import the repository; no settings needed.

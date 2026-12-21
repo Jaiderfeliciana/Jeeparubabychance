@@ -1,0 +1,18 @@
+export const site = {
+  name: "Jeep Aruba by Chance",
+  email: "info@jeeparubabychance.com",
+  whatsappUrl: "https://wa.me/2976997656",
+  whatsappLabel: "+297 699-7656",
+  tollFreeUrl: "tel:18882084523",
+  tollFreeLabel: "1-888-208-4523",
+  address: "Caya Harmonia Unit 5, Aruba",
+  facebook: "https://www.facebook.com/people/Jeep-by-Chance-Aruba/61596026162207/",
+  instagram: "https://www.instagram.com/jeeparubabychance/",
+  tiktok: "https://www.tiktok.com/@jeepbychancearuba",
+};
+
+export const places = [
+  { name: "Arikok National Park", image: "/assets/arikok-cave.jpg", rotate: -5 },
+  { name: "Natural Pool", image: "/assets/natural-pool.jpeg", rotate: 3 },
+  { name: "Eagle Beach", image: "/assets/eagle-beach.webp", rotate: -2, position: "52.4% 50%" },
+];
