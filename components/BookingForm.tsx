@@ -13,38 +13,11 @@ import {
   type OptionGroup,
 } from "@/data/booking";
 import { allCountries, commonCountries, type Country } from "@/data/countries";
-import { site } from "@/data/site";
+import { bookingLinks, readBooking, sendBooking } from "@/lib/booking";
 
-/** Lines of the booking email, in order. Each name matches a form control below. */
-const emailFields = [
-  ["carType", "Car type"],
-  ["pickupDate", "Pickup date"],
-  ["pickupTime", "Pickup time"],
-  ["pickupLocation", "Pickup location"],
-  ["returnDate", "Return date"],
-  ["returnTime", "Return time"],
-  ["dropOffLocation", "Drop off location"],
-  ["firstName", "First name"],
-  ["lastName", "Last name"],
-  ["email", "Email"],
-  ["phone", "Phone number"],
-  ["passengers", "Number of passengers"],
-  ["birthDate", "Driver’s birth date (23+)"],
-  ["airline", "Flight airline"],
-  ["flightNumber", "Flight number"],
-  ["hotel", "Apartment / hotel"],
-] as const;
-
-function bookingMailto(form: HTMLFormElement) {
-  const data = new FormData(form);
-  // The phone number has two controls (country code and number) sharing one name.
-  const value = (name: string) => data.getAll(name).filter(Boolean).join(" ");
-  const rows = emailFields.map(([name, label]) => `${label}: ${value(name) || "—"}`);
-  const who = [value("firstName"), value("lastName")].filter(Boolean).join(" ");
-  const subject = `New online booking — ${value("carType") || "Car"}${who ? ` — ${who}` : ""}`;
-  const body = `New booking request from the ${site.name} website\n\n${rows.join("\n")}\n`;
-  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+type Status =
+  | { step: "editing" | "sending" | "sent" }
+  | { step: "failed"; links: ReturnType<typeof bookingLinks> };
 
 function Field({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) {
   return (
@@ -105,21 +78,29 @@ function StepHeading({ step, title, hint }: { step: number; title: string; hint:
 }
 
 export function BookingForm() {
-  const [mailto, setMailto] = useState<string | null>(null);
+  const [status, setStatus] = useState<Status>({ step: "editing" });
+  const sending = status.step === "sending";
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const url = bookingMailto(event.currentTarget);
-    setMailto(url);
-    const link = document.createElement("a");
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.click();
+    if (sending) return;
+    const form = event.currentTarget;
+    const booking = readBooking(form);
+    setStatus({ step: "sending" });
+    try {
+      // Hidden field only bots fill in: pretend it worked, send nothing.
+      if (!new FormData(form).get("website")) await sendBooking(booking);
+      form.reset();
+      setStatus({ step: "sent" });
+    } catch (error) {
+      console.error("Booking could not be sent:", error);
+      setStatus({ step: "failed", links: bookingLinks(booking) });
+    }
   }
 
   return (
     <form className="booking-form" onSubmit={handleSubmit}>
+      <input className="bot-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="form-grid" data-rise>
         <StepHeading step={1} title="Rental details" hint="When and where you need your Jeep" />
         <div className="field-wide">
@@ -211,19 +192,30 @@ export function BookingForm() {
           <Icon name="lock" size={16} color="#418FDE" />
           Your details are kept private
         </span>
-        <button className="btn btn-red" type="submit">
-          Book Now
+        <button className="btn btn-red" type="submit" disabled={sending}>
+          {sending ? "Sending…" : "Book Now"}
           <Icon name="arrow" size={18} strokeWidth={2.5} />
         </button>
       </div>
-      {mailto && (
-        <p className="form-thanks" role="status">
+      {status.step === "sent" && (
+        <p className="form-message" role="status">
           Thank you! Your reservation request was received — we’ll confirm by email shortly.
-          <span>
-            Your email app should open with your booking — press Send to finish. Didn’t open?{" "}
-            <a href={mailto} target="_blank" rel="noopener">Click here to email your booking</a> to {site.email}
-          </span>
         </p>
+      )}
+      {status.step === "failed" && (
+        <div className="form-message form-failed" role="alert">
+          <p>Your booking was not sent yet. Please send it to us with one of these — your details are already filled in:</p>
+          <div>
+            <a className="btn btn-red" href={status.links.whatsapp} target="_blank" rel="noopener">
+              <Icon name="chat" size={18} />
+              Send by WhatsApp
+            </a>
+            <a className="btn btn-yellow" href={status.links.email}>
+              <Icon name="mail" size={18} />
+              Send by email
+            </a>
+          </div>
+        </div>
       )}
     </form>
   );

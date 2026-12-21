@@ -362,7 +362,9 @@ select.control {
   box-shadow: 0 12px 26px rgba(239, 51, 64, 0.35);
 }
 .form-actions .btn:hover { transform: translateY(-1px); }
-.form-thanks {
+.form-actions .btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+.bot-trap { display: none; }
+.form-message {
   margin: 0;
   padding: 14px;
   border-radius: 12px;
@@ -371,8 +373,10 @@ select.control {
   font-weight: 600;
   text-align: center;
 }
-.form-thanks span { display: block; margin-top: 6px; font-size: 13px; }
-.form-thanks a { color: var(--red); font-weight: 800; }
+.form-failed { background: #fef3f4; color: var(--navy); }
+.form-failed p { margin: 0; }
+.form-failed div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 14px; }
+.form-failed .btn { padding: 12px 18px; border-radius: 10px; font-size: 15px; }
 
 /* Fleet */
 .fleet { max-width: 1240px; margin: 0 auto; padding: 80px var(--gutter) 72px; }
