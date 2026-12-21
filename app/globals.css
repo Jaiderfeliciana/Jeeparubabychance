@@ -317,6 +317,21 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   color: var(--slate);
 }
 .field-wide { grid-column: 1 / -1; }
+.age-check {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid #dfe6ef;
+  border-radius: 12px;
+  background: #f5f8fc;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.age-check input { flex-shrink: 0; width: 20px; height: 20px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.age-check input:focus-visible { outline-color: var(--blue); }
 .required { color: var(--red); }
 .control {
   box-sizing: border-box;

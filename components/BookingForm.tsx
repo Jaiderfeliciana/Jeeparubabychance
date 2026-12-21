@@ -59,7 +59,8 @@ function CountryOptions({ label, countries }: { label: string; countries: Countr
   return (
     <optgroup label={label}>
       {countries.map(({ name, code }) => (
-        <option key={name} value={code}>{`${name} (${code})`}</option>
+        // Codes repeat (many countries share +1), so the country name is part of the value.
+        <option key={name}>{`${name} (${code})`}</option>
       ))}
     </optgroup>
   );
@@ -153,7 +154,7 @@ export function BookingForm() {
         </Field>
         <Field label="Phone number" wide>
           <div className="phone">
-            <select className="control" name="phone" required aria-label="Country code" defaultValue="+1">
+            <select className="control" name="phone" required aria-label="Country code" defaultValue="United States (+1)">
               <CountryOptions label="Most common" countries={commonCountries} />
               <CountryOptions label="All countries & islands" countries={allCountries} />
             </select>
@@ -162,9 +163,6 @@ export function BookingForm() {
         </Field>
         <Field label="Number of passengers">
           <Select name="passengers" placeholder="Select" options={["1", "2", "3", "4", "5"]} />
-        </Field>
-        <Field label="Driver’s birth date (23+)">
-          <Input name="birthDate" type="date" />
         </Field>
         <Field label="Flight airline">
           <Select name="airline" placeholder="Choose your airline" groups={airlines} />
@@ -186,6 +184,13 @@ export function BookingForm() {
         <Field label="Apartment / hotel">
           <Select name="hotel" placeholder="Choose your hotel or condo" groups={hotels} />
         </Field>
+        <label className="age-check">
+          <input name="driverAge" type="checkbox" value="Yes" required />
+          <span>
+            I confirm the main driver is 23 or older
+            <span className="required"> *</span>
+          </span>
+        </label>
       </div>
       <div className="form-actions" data-rise>
         <span>

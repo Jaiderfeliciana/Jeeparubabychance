@@ -14,7 +14,7 @@ const fields = [
   ["email", "Email"],
   ["phone", "Phone number"],
   ["passengers", "Number of passengers"],
-  ["birthDate", "Driver’s birth date (23+)"],
+  ["driverAge", "Main driver is 23 or older"],
   ["airline", "Flight airline"],
   ["flightNumber", "Flight number"],
   ["hotel", "Apartment / hotel"],
