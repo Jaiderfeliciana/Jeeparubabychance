@@ -70,8 +70,8 @@ export const fleet: Car[] = [
     viewLabel: "View Car",
     pricing: "seasonal",
     unit: "/ day",
-    low: { price: "$55", dates: "01 May – 30 Nov" },
-    high: { price: "$80", dates: "01 Dec – 01 May" },
+    low: { price: "$55", dates: "01 May – 30 Nov", week: "$225 / 7 days" },
+    high: { price: "$80", dates: "01 Dec – 01 May", week: "$300 / 7 days" },
     note: "Cash price",
   },
   {
@@ -95,8 +95,8 @@ export const fleet: Car[] = [
     viewLabel: "View Car",
     pricing: "seasonal",
     unit: "/ day",
-    low: { price: "$60", dates: "01 May – 30 Nov" },
-    high: { price: "$85", dates: "01 Dec – 01 May" },
+    low: { price: "$60", dates: "01 May – 30 Nov", week: "$250 / 7 days" },
+    high: { price: "$85", dates: "01 Dec – 01 May", week: "$325 / 7 days" },
   },
 ];
 
