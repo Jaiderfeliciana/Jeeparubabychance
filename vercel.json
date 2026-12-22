@@ -1,5 +1,23 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "rewrites": [{ "source": "/googledd23924ea36c244b.html", "destination": "/googledd23924ea36c244b" }]
+  "rewrites": [
+    {
+      "source": "/googledd23924ea36c244b.html",
+      "destination": "/googledd23924ea36c244b"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeeparubabychance.vercel.app"
+        }
+      ],
+      "destination": "https://www.jeeparubabychance.com/:path*",
+      "permanent": true
+    }
+  ]
 }
