@@ -11,7 +11,7 @@ export const site = {
   address: "Caya Harmonia Unit 5, Aruba",
   facebook: "https://www.facebook.com/share/19gmq2b318/",
   instagram: "https://www.instagram.com/jeeparuba_bychance/",
-  tiktok: "https://www.tiktok.com/@jeepbychancearuba",
+  tiktok: "https://www.tiktok.com/@jeepbychancearuba1",
 };
 
 export const places = [
