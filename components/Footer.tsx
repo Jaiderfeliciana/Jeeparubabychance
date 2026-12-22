@@ -63,7 +63,10 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="footer-legal">© 2026 {site.name}. All rights reserved.</div>
+      <div className="footer-legal">
+        <span>© 2026 {site.name}. All rights reserved.</span>
+        <span>Made &amp; powered by Jaider Feliciana</span>
+      </div>
     </footer>
   );
 }
