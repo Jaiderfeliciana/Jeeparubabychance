@@ -9,14 +9,25 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "jeeparubabychance.vercel.app"
         }
       ],
-      "destination": "https://www.jeeparubabychance.com/:path*",
+      "destination": "https://www.jeeparubabychance.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeeparubabychance.vercel.app"
+        }
+      ],
+      "destination": "https://www.jeeparubabychance.com/:path+",
       "permanent": true
     }
   ]
