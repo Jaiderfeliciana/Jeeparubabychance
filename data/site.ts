@@ -9,7 +9,7 @@ export const site = {
   tollFreeUrl: "tel:+18669788354",
   tollFreeLabel: "1-866-978-8354",
   address: "Caya Harmonia Unit 5, Aruba",
-  facebook: "https://www.facebook.com/people/Jeep-by-Chance-Aruba/61596026162207/",
+  facebook: "https://www.facebook.com/share/19gmq2b318/",
   instagram: "https://www.instagram.com/jeeparuba_bychance/",
   tiktok: "https://www.tiktok.com/@jeepbychancearuba",
 };
