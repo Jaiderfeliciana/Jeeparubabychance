@@ -69,8 +69,9 @@ export const fleet: Car[] = [
     photoPosition: "45% 58%",
     viewLabel: "View Car",
     pricing: "seasonal",
-    low: { price: "$225", dates: "01 May – 30 Nov" },
-    high: { price: "$300", dates: "01 Dec – 01 May" },
+    unit: "/ day",
+    low: { price: "$55", dates: "01 May – 30 Nov" },
+    high: { price: "$80", dates: "01 Dec – 01 May" },
     note: "Cash price",
   },
   {
@@ -93,7 +94,15 @@ export const fleet: Car[] = [
     photoPosition: "50% 66%",
     viewLabel: "View Car",
     pricing: "seasonal",
-    low: { price: "$250", dates: "01 May – 30 Nov" },
-    high: { price: "$325", dates: "01 Dec – 01 May" },
+    unit: "/ day",
+    low: { price: "$60", dates: "01 May – 30 Nov" },
+    high: { price: "$85", dates: "01 Dec – 01 May" },
   },
+];
+
+/** Optional Collision Damage Waiver, per type of vehicle. */
+export const insurance = [
+  { vehicles: "Jeeps", day: "$30", deductible: "$5,000" },
+  { vehicles: "Hyundai Creta SUV", day: "$20", deductible: "$2,500" },
+  { vehicles: "Hyundai Grand i10 & Accent", day: "$15", deductible: "$2,000" },
 ];

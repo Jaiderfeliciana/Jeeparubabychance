@@ -1,5 +1,5 @@
 import { Icon } from "@/components/icons";
-import { fleet, type Car } from "@/data/fleet";
+import { fleet, insurance, type Car } from "@/data/fleet";
 import { asset } from "@/lib/asset";
 
 function Price({ car }: { car: Car }) {
@@ -99,27 +99,34 @@ export function Fleet() {
       </div>
       <div className="insurance">
         <h3>Additional Insurance</h3>
-        <p className="insurance-intro">Upgrade your basic coverage for extra peace of mind.</p>
-        <article className="insurance-card">
-          <div className="insurance-title">
-            <span>CDW</span>
-            <h4>Collision Damage Waiver</h4>
-          </div>
-          <p>Reduces what you pay if the Jeep is damaged in a collision during your rental.</p>
-          <div className="insurance-facts">
-            <span>
-              <span>Price</span>
-              <strong>
-                $30<small> / day</small>
-              </strong>
-            </span>
-            <span className="deductible">
-              <span>Max deductible</span>
-              <strong>$5,000</strong>
-            </span>
-          </div>
-          <span className="insurance-note">Optional · Add at booking</span>
-        </article>
+        <p className="insurance-intro">
+          <strong>Collision Damage Waiver (CDW)</strong> reduces what you pay if the vehicle is damaged in a collision
+          during your rental.
+        </p>
+        <div className="insurance-cards">
+          {insurance.map(({ vehicles, day, deductible }) => (
+            <article className="insurance-card" key={vehicles}>
+              <div className="insurance-title">
+                <span>CDW</span>
+                <h4>{vehicles}</h4>
+              </div>
+              <div className="insurance-facts">
+                <span>
+                  <span>Price</span>
+                  <strong>
+                    {day}
+                    <small> / day</small>
+                  </strong>
+                </span>
+                <span className="deductible">
+                  <span>Max deductible</span>
+                  <strong>{deductible}</strong>
+                </span>
+              </div>
+              <span className="insurance-note">Optional · Add at booking</span>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
